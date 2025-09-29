@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: #fdf3e7; /* Soft cream background */
+      color: #3d1f1f;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: maroon;
+      color: gold;
+    }
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      margin: 0;
+    }
+    header p {
+      font-size: 1.2em;
+    }
+    section {
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .countdown {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin: 20px 0;
+      color: maroon;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); color: goldenrod; }
+      100% { transform: scale(1); }
+    }
+    .quote {
+      font-style: italic;
+      margin-top: 10px;
+      color: #555;
+    }
+    .event {
+      background: #fff;
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px solid maroon;
+      border-radius: 10px;
+      max-width: 500px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    }
+    .event h3 {
+      color: maroon;
+      margin-bottom: 10px;
+    }
+    .whatsapp {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .invite-text {
+      margin-top: 20px;
+      font-size: 1.1em;
+      line-height: 1.6em;
+      color: #ffe4b5; /* soft golden beige text */
+      font-weight: bold;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Himaja & Raghunandan</h1>
+    <p>We are tying the knot – and you are invited!</p>
+    <p class="invite-text">
+      We seek your gracious presence and blessings<br>
+      on the auspicious occasion of our wedding.<br>
+      Your presence will make the day<br>
+      even more memorable and joyous for us.
+    </p>
+  </header>
+
+  <section>
+    <h2>Countdown to Wedding</h2>
+    <div id="wedding-countdown" class="countdown"></div>
+    <p class="quote">“Two souls, one heart, bound together forever.”</p>
+  </section>
+
+  <section>
+    <div class="event">
+      <h3>🕉️ Wedding Ceremony</h3>
+      <p>Date: 24th October 2025</p>
+      <p>Time: 10:13 AM</p>
+      <p>Venue: Hotel Shubham Celebration</p>
+      <p><a href="https://www.google.com/maps/place/Hotel+Shubham+Celebrations/@17.5136913,78.4788703,20.21z/data=!4m15!1m5!3m4!2zMTfCsDMwJzQ5LjQiTiA3OMKwMjgnNDQuNiJF!8m2!3d17.5137276!4d78.4790672!3m8!1s0x3bcb9b3cff4a58f3:0x438b8489de41656c!5m2!4m1!1i2!8m2!3d17.5135127!4d78.4792622!16s%2Fg%2F11v43r7q91?entry=ttu&g_ep=EgoyMDI1MDkyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank">📍 View Location</a></p>
+    </div>
+
+  </section>
+
+  <section>
+    <a href="https://wa.me/917993820582" target="_blank" class="whatsapp">📲 Contact on WhatsApp</a>
+  </section>
+
+  <script>
+    // Wedding countdown (24th Oct 2025, 10:13 AM)
+    const weddingDate = new Date("Oct 24, 2025 10:13:00").getTime();
+    const x = setInterval(function() {
+      let now = new Date().getTime();
+      let distance = weddingDate - now;
+
+      let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      if (distance >= 0) {
+        document.getElementById("wedding-countdown").innerHTML =
+          days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+      } else {
+        clearInterval(x);
+        document.getElementById("wedding-countdown").innerHTML = "💍 The Wedding has begun!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
+
